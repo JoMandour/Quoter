@@ -1,59 +1,75 @@
 package com.quoter.dao;
 
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Clock;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.logging.Logger;
 
 import com.quoter.db.Database;
+import com.quoter.db.SchemaMigrator;
 import com.quoter.model.Quote;
 
 public final class QuoteDao {
 
     private static final Logger LOG = Logger.getLogger(QuoteDao.class.getName());
 
-    private static final String SELECT_COLUMNS = "id, book, quote, author, category";
+    private static final String SELECT_COLUMNS = "id, book, quote, author, category, created_at";
 
     private final Database database;
+    private final Clock clock;
 
     public QuoteDao(Database database) {
+        this(database, Clock.systemDefaultZone());
+    }
+
+    public QuoteDao(Database database, Clock clock) {
         this.database = Objects.requireNonNull(database, "database");
+        this.clock = Objects.requireNonNull(clock, "clock");
     }
 
+    /**
+     * Brings the whole schema up to date. Kept under its historical name; the
+     * real work lives in {@link SchemaMigrator}.
+     */
     public void createTable() {
-        database.withConnection("create the quotes table", connection -> {
-            try (Statement statement = connection.createStatement()) {
-                statement.execute("""
-                    CREATE TABLE IF NOT EXISTS quotes (
-                        id INTEGER PRIMARY KEY,
-                        book TEXT NOT NULL,
-                        quote TEXT NOT NULL,
-                        author TEXT NOT NULL,
-                        category TEXT NOT NULL
-                    )
-                    """);
-            }
-            migrateLegacyBookshelf(connection);
-            return null;
-        });
-        LOG.info("Quotes table is ready.");
+        new SchemaMigrator(database, clock).migrate();
+        LOG.fine("Quotes table is ready.");
     }
 
-    public void insert(Quote quote) {
-        database.withConnection("insert a quote", connection -> {
-            String sql = "INSERT INTO quotes (book, quote, author, category) VALUES (?, ?, ?, ?)";
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                bindQuote(statement, quote, 1);
-                int rows = statement.executeUpdate();
-                LOG.info(() -> "Inserted " + rows + " quote row(s).");
+    /** Inserts the quote and returns it with its generated id and timestamp. */
+    public Quote insert(Quote quote) {
+        return database.withConnection("insert a quote", connection -> insertOne(connection, quote));
+    }
+
+    /** Inserts all quotes in one transaction. */
+    public int insertAll(List<Quote> quotes) {
+        return database.inTransaction("insert quotes", connection -> {
+            for (Quote quote : quotes) {
+                insertOne(connection, quote);
             }
-            return null;
+            return quotes.size();
         });
+    }
+
+    private Quote insertOne(java.sql.Connection connection, Quote quote) throws SQLException {
+        Instant createdAt = quote.createdAt() != null ? quote.createdAt() : Instant.now(clock);
+        String sql = "INSERT INTO quotes (book, quote, author, category, created_at) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            bindQuote(statement, quote, 1);
+            statement.setString(5, createdAt.toString());
+            statement.executeUpdate();
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                int id = keys.next() ? keys.getInt(1) : 0;
+                return new Quote(id, quote.book(), quote.quote(), quote.author(), quote.category(), createdAt);
+            }
+        }
     }
 
     public List<Quote> getAll() {
@@ -62,6 +78,27 @@ public final class QuoteDao {
             try (Statement statement = connection.createStatement();
                  ResultSet resultSet = statement.executeQuery(sql)) {
                 return mapAll(resultSet);
+            }
+        });
+    }
+
+    public Optional<Quote> findById(int id) {
+        return database.withConnection("fetch a quote", connection -> {
+            String sql = "SELECT " + SELECT_COLUMNS + " FROM quotes WHERE id = ?";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setInt(1, id);
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    return resultSet.next() ? Optional.of(mapRow(resultSet)) : Optional.<Quote>empty();
+                }
+            }
+        });
+    }
+
+    public int count() {
+        return database.withConnection("count quotes", connection -> {
+            try (Statement statement = connection.createStatement();
+                 ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM quotes")) {
+                return resultSet.next() ? resultSet.getInt(1) : 0;
             }
         });
     }
@@ -134,52 +171,14 @@ public final class QuoteDao {
         return quotes;
     }
 
-    private static Quote mapRow(ResultSet resultSet) throws SQLException {
+    static Quote mapRow(ResultSet resultSet) throws SQLException {
+        String createdAt = resultSet.getString("created_at");
         return new Quote(
                 resultSet.getInt("id"),
                 resultSet.getString("book"),
                 resultSet.getString("quote"),
                 resultSet.getString("author"),
-                resultSet.getString("category"));
-    }
-
-    /**
-     * Earlier versions used a {@code Bookshelf} table with PascalCase columns.
-     * Move any existing rows into the new {@code quotes} table so upgrades do
-     * not lose data.
-     */
-    private static void migrateLegacyBookshelf(Connection connection) throws SQLException {
-        if (!tableExists(connection, "Bookshelf")) {
-            return;
-        }
-
-        LOG.info("Migrating the legacy Bookshelf table into quotes.");
-        boolean autoCommit = connection.getAutoCommit();
-        connection.setAutoCommit(false);
-        try {
-            try (Statement statement = connection.createStatement()) {
-                statement.executeUpdate("""
-                    INSERT OR IGNORE INTO quotes (id, book, quote, author, category)
-                    SELECT id, Book, Quote, Author, Category FROM Bookshelf
-                    """);
-                statement.execute("DROP TABLE Bookshelf");
-            }
-            connection.commit();
-        } catch (SQLException e) {
-            connection.rollback();
-            throw e;
-        } finally {
-            connection.setAutoCommit(autoCommit);
-        }
-    }
-
-    private static boolean tableExists(Connection connection, String name) throws SQLException {
-        String sql = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, name);
-            try (ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next();
-            }
-        }
+                resultSet.getString("category"),
+                createdAt == null ? null : Instant.parse(createdAt));
     }
 }

@@ -1,47 +1,103 @@
 /* ===== Paper & Ink ===== */
 .paper-sheet {
     -fx-background-color: #F4F1EA;
-    -fx-font-family: "Georgia", "Merriweather", "Times New Roman", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-text-fill: #1A1A1A;
 }
 
 /* ===== Typography ===== */
 .masthead-title {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-font-size: 36px;
     -fx-font-weight: bold;
     -fx-text-fill: #1A1A1A;
 }
 
 .sheet-heading {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-font-size: 22px;
     -fx-font-weight: bold;
     -fx-text-fill: #1A1A1A;
 }
 
 .field-label {
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-text-fill: #5C584F;
 }
 
+.muted-note {
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #6E6A61;
+}
+
 /* ===== Flat nav tabs ===== */
+.nav-bar {
+    -fx-border-color: transparent transparent #C8C3B8 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 0 0 6px 0;
+}
+
 .nav-tab {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
-    -fx-text-fill: #1A1A1A;
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-border-width: 0 0 2px 0;
+    -fx-text-fill: #5C584F;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
+    -fx-font-size: 14px;
+    -fx-padding: 4px 2px;
     -fx-cursor: hand;
 }
 
 .nav-tab:hover {
+    -fx-text-fill: #1A1A1A;
     -fx-underline: true;
     -fx-background-color: transparent;
 }
 
 .nav-tab:focused {
     -fx-background-color: transparent;
+}
+
+.nav-tab-active {
+    -fx-text-fill: #1A1A1A;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #1A1A1A transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.nav-tab-active:hover {
+    -fx-underline: false;
+}
+
+/* ===== Tools MenuButton ===== */
+.tools-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: #1A1A1A;
+    -fx-border-width: 1px;
+    -fx-border-radius: 0;
+    -fx-text-fill: #1A1A1A;
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
+    -fx-padding: 4px 10px;
+    -fx-cursor: hand;
+    -fx-faint-focus-color: transparent;
+    -fx-focus-color: transparent;
+}
+
+.tools-menu:hover {
+    -fx-background-color: #E8E4DA;
+}
+
+.tools-menu > .label {
+    -fx-text-fill: #1A1A1A;
+}
+
+.tools-menu .arrow-button .arrow {
+    -fx-background-color: #1A1A1A;
 }
 
 /* ===== Hairline inputs ===== */
@@ -53,6 +109,7 @@
     -fx-border-color: #C8C3B8;
     -fx-border-width: 1px;
     -fx-text-fill: #1A1A1A;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-faint-focus-color: transparent;
     -fx-focus-color: transparent;
 }
@@ -68,6 +125,7 @@
     -fx-background-radius: 0;
     -fx-background-insets: 0;
     -fx-text-fill: #F4F1EA;
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
     -fx-padding: 8px 16px;
     -fx-cursor: hand;
     -fx-faint-focus-color: transparent;
@@ -86,6 +144,7 @@
     -fx-border-width: 1px;
     -fx-border-radius: 0;
     -fx-text-fill: #1A1A1A;
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
     -fx-padding: 8px 16px;
     -fx-cursor: hand;
     -fx-faint-focus-color: transparent;
@@ -108,7 +167,49 @@
     -fx-padding: 0;
 }
 
-/* ===== Quote cards ===== */
+/* ===== Today ritual ===== */
+.onboarding-banner {
+    -fx-background-color: #FAF8F3;
+    -fx-border-color: #C8C3B8;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 16px;
+}
+
+.today-dateline {
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6E6A61;
+}
+
+.today-quote {
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
+    -fx-font-size: 22px;
+    -fx-text-fill: #1A1A1A;
+}
+
+.today-attribution {
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
+    -fx-font-style: italic;
+    -fx-font-size: 15px;
+    -fx-text-fill: #5C584F;
+}
+
+.today-prior-note {
+    -fx-background-color: #ECE8DE;
+    -fx-border-color: transparent transparent transparent #9E2A2B;
+    -fx-border-width: 0 0 0 3px;
+    -fx-padding: 10px 14px;
+}
+
+.today-footer {
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
+    -fx-font-style: italic;
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6E6A61;
+}
+
+/* ===== Quote cards (Library) ===== */
 .quote-card {
     -fx-border-color: transparent #C8C3B8 #C8C3B8 transparent;
     -fx-border-width: 0 1px 1px 0;
@@ -116,22 +217,37 @@
 }
 
 .quote-card-text {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-font-size: 14px;
     -fx-text-fill: #1F1E1B;
 }
 
 .quote-card-meta {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-font-style: italic;
     -fx-font-size: 12px;
     -fx-text-fill: #6E6A61;
 }
 
+.card-action-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #5C584F;
+    -fx-font-family: "Lato", "Segoe UI", sans-serif;
+    -fx-font-size: 11px;
+    -fx-padding: 2px 6px;
+    -fx-cursor: hand;
+}
+
+.card-action-btn:hover {
+    -fx-text-fill: #1A1A1A;
+    -fx-underline: true;
+}
+
 .delete-btn {
     -fx-background-color: transparent;
     -fx-text-fill: #8C867A;
-    -fx-font-family: "Georgia", serif;
+    -fx-font-family: "IBM Plex Serif", "Georgia", serif;
     -fx-font-size: 16px;
     -fx-padding: 0 4 0 4;
     -fx-cursor: hand;
@@ -139,6 +255,13 @@
 
 .delete-btn:hover {
     -fx-text-fill: #9E2A2B;
+}
+
+/* ===== Card press ===== */
+.card-preview-well {
+    -fx-background-color: #E6E1D5;
+    -fx-border-color: #C8C3B8;
+    -fx-border-width: 1px;
 }
 
 /* ===== Page surfaces ===== */

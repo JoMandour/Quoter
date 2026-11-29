@@ -17,7 +17,7 @@
    <children>
       <HBox alignment="CENTER_LEFT">
          <children>
-            <Label styleClass="sheet-heading" text="New Entry" />
+            <Label fx:id="headingLabel" styleClass="sheet-heading" text="New Entry" />
             <Region HBox.hgrow="ALWAYS" />
             <Button mnemonicParsing="false" onAction="#handleCancel" styleClass="nav-tab" text="← Back" />
          </children>
@@ -36,7 +36,7 @@
          </padding>
          <children>
             <Button mnemonicParsing="false" onAction="#handleCancel" styleClass="secondary-btn" text="Cancel" />
-            <Button mnemonicParsing="false" onAction="#handleSave" styleClass="primary-btn" text="Save to Bookshelf" />
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave" styleClass="primary-btn" text="Save to Library" />
          </children>
       </HBox>
    </children>

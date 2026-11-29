@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="paper-sheet" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.quoter.ui.CardsController">
+   <padding>
+      <Insets bottom="24.0" left="24.0" right="24.0" top="20.0" />
+   </padding>
+   <center>
+      <StackPane fx:id="previewWell" minHeight="240.0" minWidth="240.0" styleClass="card-preview-well" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fx:id="previewImage" pickOnBounds="true" preserveRatio="true" smooth="true" />
+            <VBox fx:id="emptyOverlay" alignment="CENTER" maxWidth="360.0" spacing="12.0">
+               <children>
+                  <Label styleClass="quote-card-text" text="Add a quote first, or load starter quotes on Today, then return here to press a card." textAlignment="CENTER" wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleNewEntry" styleClass="primary-btn" text="New entry" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </center>
+   <right>
+      <VBox minWidth="290.0" prefWidth="310.0" spacing="7.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets left="20.0" />
+         </BorderPane.margin>
+         <children>
+            <Label styleClass="sheet-heading" text="Card Press" />
+            <Label styleClass="field-label" text="QUOTE" />
+            <ComboBox fx:id="quotePicker" maxWidth="1.7976931348623157E308" styleClass="hairline-input" />
+            <Label styleClass="field-label" text="PRESET" />
+            <ComboBox fx:id="presetPicker" maxWidth="1.7976931348623157E308" styleClass="hairline-input" />
+            <Label styleClass="field-label" text="LAYOUT" />
+            <ComboBox fx:id="layoutPicker" maxWidth="1.7976931348623157E308" styleClass="hairline-input" />
+            <Label styleClass="field-label" text="SIZE" />
+            <ComboBox fx:id="sizePicker" maxWidth="1.7976931348623157E308" styleClass="hairline-input" />
+            <Label styleClass="field-label" text="EXPORT RESOLUTION" />
+            <ComboBox fx:id="scalePicker" maxWidth="1.7976931348623157E308" styleClass="hairline-input" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Label styleClass="muted-note" text="Cards share only the quote and attribution — never your reflections." wrapText="true" />
+            <Button fx:id="exportButton" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#handleExportPng" styleClass="primary-btn" text="Export PNG…" />
+            <Label fx:id="statusLabel" styleClass="muted-note" wrapText="true" />
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
