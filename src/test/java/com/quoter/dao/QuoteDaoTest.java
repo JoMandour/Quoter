@@ -2,6 +2,7 @@ package com.quoter.dao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -44,13 +45,16 @@ class QuoteDaoTest {
 
     @Test
     void insertThenGetAllReturnsStoredQuote() {
-        dao.insert(new Quote("Dune", "Fear is the mind-killer.", "Frank Herbert", "Sci-Fi"));
+        Quote inserted = dao.insert(new Quote("Dune", "Fear is the mind-killer.", "Frank Herbert", "Sci-Fi"));
+        assertTrue(inserted.id() > 0);
+        assertNotNull(inserted.createdAt());
 
         List<Quote> quotes = dao.getAll();
 
         assertEquals(1, quotes.size());
         Quote saved = quotes.get(0);
-        assertTrue(saved.id() > 0);
+        assertEquals(inserted.id(), saved.id());
+        assertNotNull(saved.createdAt());
         assertEquals("Dune", saved.book());
         assertEquals("Fear is the mind-killer.", saved.quote());
         assertEquals("Frank Herbert", saved.author());

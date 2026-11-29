@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Objects;
 
 /**
@@ -39,10 +40,30 @@ public final class Database {
     public <T> T withConnection(String action, SqlWork<T> work) {
         createParentDirectory();
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + file)) {
+            try (Statement statement = connection.createStatement()) {
+                statement.execute("PRAGMA foreign_keys = ON");
+            }
             return work.run(connection);
         } catch (SQLException e) {
             throw new DataAccessException("Failed to " + action, e);
         }
+    }
+
+    /** Runs {@code work} in a single transaction, rolling back on any failure. */
+    public <T> T inTransaction(String action, SqlWork<T> work) {
+        return withConnection(action, connection -> {
+            connection.setAutoCommit(false);
+            try {
+                T result = work.run(connection);
+                connection.commit();
+                return result;
+            } catch (SQLException | RuntimeException e) {
+                connection.rollback();
+                throw e;
+            } finally {
+                connection.setAutoCommit(true);
+            }
+        });
     }
 
     private void createParentDirectory() {

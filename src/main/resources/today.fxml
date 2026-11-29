@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="broadsheet-scroll" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.quoter.ui.TodayController">
+   <content>
+      <StackPane styleClass="root-paper">
+         <children>
+            <VBox maxWidth="680.0" spacing="20.0" styleClass="paper-sheet">
+               <padding>
+                  <Insets bottom="36.0" left="32.0" right="32.0" top="28.0" />
+               </padding>
+               <children>
+                  <HBox fx:id="onboardingBox" alignment="CENTER_LEFT" spacing="14.0" styleClass="onboarding-banner">
+                     <children>
+                        <Label styleClass="quote-card-meta" text="One quote a day. Read slowly, jot a private thought if one comes, then choose Keep to meet these words again in time or Rest to set them aside for a season. Your notes stay yours; cards share only the quote." wrapText="true" HBox.hgrow="ALWAYS" />
+                        <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#handleDismissOnboarding" styleClass="secondary-btn" text="Got it" />
+                     </children>
+                  </HBox>
+
+                  <VBox fx:id="emptyStateBox" spacing="14.0">
+                     <children>
+                        <Label styleClass="sheet-heading" text="Your commonplace book is empty." />
+                        <Label styleClass="quote-card-text" text="Add a passage from whatever you are reading, or load eighteen public-domain classics to begin the daily ritual." wrapText="true" />
+                        <HBox spacing="12.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleAddFirstQuote" styleClass="primary-btn" text="Add your first quote" />
+                              <Button mnemonicParsing="false" onAction="#handleLoadStarterQuotes" styleClass="secondary-btn" text="Load starter quotes" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="ritualBox" spacing="18.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label fx:id="datelineLabel" styleClass="today-dateline" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="streakLabel" styleClass="today-dateline" />
+                           </children>
+                        </HBox>
+
+                        <VBox spacing="10.0">
+                           <children>
+                              <Label fx:id="quoteLabel" styleClass="today-quote" wrapText="true" />
+                              <Label fx:id="attributionLabel" styleClass="today-attribution" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <VBox fx:id="priorNoteBox" spacing="4.0" styleClass="today-prior-note">
+                           <children>
+                              <Label fx:id="priorNoteHeader" styleClass="field-label" />
+                              <Label fx:id="priorNoteBody" styleClass="quote-card-meta" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT">
+                                 <children>
+                                    <Label styleClass="field-label" text="YOUR REFLECTION  ·  PRIVATE" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="saveStatusLabel" styleClass="muted-note" />
+                                 </children>
+                              </HBox>
+                              <TextArea fx:id="reflectionArea" prefRowCount="4" promptText="What does this stir up today?" styleClass="hairline-input" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Button fx:id="keepButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleKeep" styleClass="secondary-btn" text="Keep" />
+                              <Button fx:id="restButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleRest" styleClass="secondary-btn" text="Rest" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button fx:id="makeCardButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMakeCard" styleClass="secondary-btn" text="Make a card →" />
+                           </children>
+                        </HBox>
+
+                        <Label fx:id="footerLabel" styleClass="today-footer" wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+   </content>
+</ScrollPane>
