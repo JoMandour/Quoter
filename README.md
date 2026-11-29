@@ -106,7 +106,7 @@ jpackage --type exe --name Quoter --app-version 1.0.2 --vendor "JoMandour" `
   --dest target\dist --win-dir-chooser --win-menu --win-shortcut
 ```
 
-`Quoter-1.0.2.exe` is the installer. After installing, launch **Quoter** from the
+`Quoter-1.1.2.exe` is the installer. After installing, launch **Quoter** from the
 Start menu or desktop shortcut.
 
 The app window uses `src\main\resources\icon.png`; the installer and Windows app
